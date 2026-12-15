@@ -1,0 +1,10 @@
+# Lockfile for the dev tools. Made with `pip freeze` in a clean Python 3.13 venv (DECISIONS D5):
+#   python3 -m venv /tmp/lockvenv && /tmp/lockvenv/bin/pip install -r requirements-dev.txt
+#   /tmp/lockvenv/bin/pip freeze   (paste below, keep this header)
+# CI and OSV-Scanner use this file, so tests run against the versions that were scanned.
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.1.1
+ruff==0.16.9

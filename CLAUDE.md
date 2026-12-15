@@ -16,5 +16,5 @@ Read DECISIONS.md before starting work. Log finished work in PROGRESS.md.
 ## Workflow
 - Work on a feature branch and open a draft PR. Never push to main.
 - Tests and ruff must pass before finishing (hooks run `ruff check` after each Python edit and `pytest -q` at the end).
-- Dev tools: `pip install -r requirements-dev.txt`.
+- Dev tools: `pip install -r requirements-dev-lock.txt` (the lock of `requirements-dev.txt`).
 - Before every push or PR, run `scripts/check.sh` and paste its summary block into the PR description. GitHub Actions may be unavailable, so don't rely on it. `scripts/check.sh --install-hook` runs it on every push.

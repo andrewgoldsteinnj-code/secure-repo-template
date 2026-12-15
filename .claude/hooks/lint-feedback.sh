@@ -13,7 +13,7 @@ esac
 [ -f "$file" ] || exit 0
 
 if ! command -v ruff >/dev/null 2>&1; then
-  echo "ruff not found. Run: pip install -r requirements-dev.txt" >&2
+  echo "ruff not found. Run: pip install -r requirements-dev-lock.txt" >&2
   exit 2
 fi
 

@@ -110,10 +110,17 @@ def test_dev_requirements_are_pinned():
     assert requirement_pins(ROOT / "requirements-dev.txt")
 
 
+def test_every_dev_requirement_is_in_the_lockfile_at_the_same_version():
+    direct = requirement_pins(ROOT / "requirements-dev.txt")
+    locked = requirement_pins(ROOT / "requirements-dev-lock.txt")
+    for name, version in direct.items():
+        assert locked.get(name) == version, f"{name}=={version} missing or different in the lockfile"
+
+
 def test_ci_installs_pinned_dev_tools_and_runs_every_gate():
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
     commands = (
-        "pip install -r requirements-dev.txt", "ruff check .",
+        "pip install -r requirements-dev-lock.txt", "ruff check .",
         "python -m aipins check", "pytest -q",
     )
     for command in commands:

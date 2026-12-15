@@ -22,7 +22,7 @@ Built with Claude Code and reviewed by Andrew Goldstein. The model id and prompt
 
 1. Make a new repo from this template (GitHub "Use this template", once the template repo exists).
 2. Replace the owner in `.github/CODEOWNERS` and the rules in `CLAUDE.md`.
-3. `pip install -r requirements-dev.txt`, then `scripts/check.sh`.
+3. `pip install -r requirements-dev-lock.txt`, then `scripts/check.sh`.
 4. Apply the ruleset (see `docs/main-ruleset.json` and DECISIONS D2 for the plan limit).
 5. Replace the sample prompt and model id in `ai/`. Run `python -m aipins update` only when you changed a prompt on purpose, and say so in the PR.
 
@@ -35,4 +35,4 @@ Built with Claude Code and reviewed by Andrew Goldstein. The model id and prompt
 - The lint hook covers Python files edited through Claude Code's Edit, Write and MultiEdit tools. Changes made by a shell command are caught by the Stop hook's tests and by CI, not by the hook.
 - Hygiene tests read workflows as plain text, with no YAML parser, so an unusual layout can slip past them. They are a net, not a proof.
 - The tests only run what is in `tests/`. If an agent deletes a test, CODEOWNERS and review are what catch it.
-- Python only. No runtime dependencies. Dev tools are `pytest` and `ruff`, pinned in `requirements-dev.txt`, not yet locked with hashes.
+- Python only. No runtime dependencies. Dev tools are `pytest` and `ruff`, pinned in `requirements-dev.txt` and locked in `requirements-dev-lock.txt`, without hashes.

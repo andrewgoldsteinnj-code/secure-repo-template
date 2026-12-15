@@ -9,4 +9,5 @@
 /scripts/        @andrewgoldsteinnj-code
 /pyproject.toml  @andrewgoldsteinnj-code
 /requirements-dev.txt @andrewgoldsteinnj-code
+/requirements-dev-lock.txt @andrewgoldsteinnj-code
 /CLAUDE.md       @andrewgoldsteinnj-code
