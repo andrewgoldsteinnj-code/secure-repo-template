@@ -114,7 +114,7 @@ def test_every_dev_requirement_is_in_the_lockfile_at_the_same_version():
     direct = requirement_pins(ROOT / "requirements-dev.txt")
     locked = requirement_pins(ROOT / "requirements-dev-lock.txt")
     for name, version in direct.items():
-        assert locked.get(name) == version, f"{name}=={version} missing or different in the lockfile"
+        assert locked.get(name) == version, f"{name}=={version} not in the lockfile"
 
 
 def test_ci_installs_pinned_dev_tools_and_runs_every_gate():
