@@ -1,0 +1,13 @@
+# Changes to these paths need the owner's review. They are the guardrails an agent could
+# otherwise weaken in the same PR that needs them. GitHub enforces this only once a ruleset
+# on main requires code owner review (docs/main-ruleset.json, DECISIONS D2).
+/.github/        @andrewgoldsteinnj-code
+/.claude/        @andrewgoldsteinnj-code
+/ai/             @andrewgoldsteinnj-code
+/aipins/         @andrewgoldsteinnj-code
+/tests/          @andrewgoldsteinnj-code
+/scripts/        @andrewgoldsteinnj-code
+/pyproject.toml  @andrewgoldsteinnj-code
+/requirements-dev.txt @andrewgoldsteinnj-code
+/requirements-dev-lock.txt @andrewgoldsteinnj-code
+/CLAUDE.md       @andrewgoldsteinnj-code

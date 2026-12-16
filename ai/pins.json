@@ -1,0 +1,17 @@
+{
+  "_note": "SAMPLE pins. Model ids are exact versions, never aliases. entered is the date the id was typed in. status is sample until a person confirms the id against the provider model list, then checked.",
+  "models": {
+    "summarizer": {
+      "provider": "anthropic",
+      "id": "claude-sonnet-5-5",
+      "entered": "2026-12-15",
+      "status": "sample"
+    }
+  },
+  "prompts": {
+    "summarize": {
+      "path": "ai/prompts/summarize.md",
+      "sha256": "554f7407f81bbaa2a14be5f29beca7d76605bf8a268cae2f2904e707009f3711"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+# Read-only token for every job. A job that truly needs more asks for it on that job,
+# and tests/test_repo_hygiene.py fails until the owner changes the test (docs/CI-AGENT-GUARDRAILS.md).
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev-lock.txt
+      - run: pip install -r requirements-dev-lock.txt
+      - run: ruff check .
+      - run: python -m aipins check
+      - run: pytest -q
+
+  appsec:
+    # Secret scan, dependency scan, Semgrep and an SBOM from the shared pipeline.
+    # Pinned to a reviewed commit of andrewgoldsteinnj-code/appsec-pipeline.
+    uses: andrewgoldsteinnj-code/appsec-pipeline/.github/workflows/appsec.yml@d133d66aff93c2b4818367701802e483b50ab121 # public repo, single-commit history
+    with:
+      osv-lockfiles: "requirements.txt:requirements-dev-lock.txt"
+      semgrep-configs: "p/python p/security-audit"
