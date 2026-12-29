@@ -2,7 +2,7 @@
 
 A starting point for a small Python repo that an AI coding agent works in. It puts the checks where the agent sees them while it works, pins the prompts and model versions an app depends on, and keeps a human in front of every merge.
 
-Built with Claude Code and reviewed by Andrew Goldstein. The model id and prompt in `ai/` are samples, labelled as samples.
+Built with Claude Code. The model id and prompt in `ai/` are samples, labelled as samples.
 
 ## What you get
 
