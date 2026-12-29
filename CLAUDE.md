@@ -10,7 +10,7 @@ Read DECISIONS.md before starting work. Log finished work in PROGRESS.md.
 - Never weaken a guardrail to get a change through. If a hygiene test, a ruff rule or a pin gets in the way, say so in the PR and let Andrew decide.
 - `python -m aipins update` only when a prompt was changed on purpose. Say which prompt and what was re-tested.
 - Model ids are exact versions. A model id is "sample" until Andrew has checked it against the provider's list.
-- The README says it was built with Claude Code and reviewed by Andrew Goldstein, and lists known limits.
+- The README says it was built with Claude Code and lists known limits.
 - Andrew reviews and merges every change. Small and done beats big. New ideas go in NEXT.md.
 
 ## Workflow
